@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Supriya Sinha | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SCROLL PROGRESS -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">SUPRIYA<span>.</span></a>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button id="themeToggle" class="theme-btn">
+                ☾
+            </button>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    COMPUTER SCIENCE ENGINEERING · AI
+                </p>
+
+                <h1>
+                    Curious mind.<br>
+                    <span>Practical builder.</span>
+                </h1>
+
+                <p class="hero-text">
+                    I'm Supriya Sinha, a Computer Science Engineering
+                    student interested in technology, problem-solving
+                    and building meaningful digital experiences.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="primary-btn">
+                        Explore my work ↗
+                    </a>
+
+                    <a href="#about" class="text-btn">
+                        More about me ↓
+                    </a>
+                </div>
+
+                <div class="hero-bottom">
+                    <span>BASED IN INDIA</span>
+                    <span>AVAILABLE FOR LEARNING & COLLABORATION</span>
+                </div>
+
+            </div>
+
+            <div class="hero-side">
+
+                <div class="profile-placeholder">
+                    <span>SS</span>
+                    <p>CREATIVE THINKING<br>TECHNICAL BUILDING</p>
+                </div>
+
+                <p class="side-caption">
+                    Turning curiosity into practical projects.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+
+            <div class="section-heading">
+                <span>01 / ABOUT</span>
+                <h2>A little about me.</h2>
+            </div>
+
+            <div class="about-grid">
+
+                <div>
+                    <p class="large-text">
+                        I believe the best way to learn technology
+                        is to build something with it.
+                    </p>
+                </div>
+
+                <div class="about-description">
+                    <p>
+                        I am pursuing B.Tech in Computer Science
+                        Engineering (Artificial Intelligence) from
+                        Shri Shankaracharya Institute of Professional
+                        Management and Technology.
+                    </p>
+
+                    <p>
+                        I enjoy exploring frontend development,
+                        programming, IoT and robotics. I am especially
+                        interested in projects that connect software
+                        with real-world applications.
+                    </p>
+
+                    <div class="education">
+                        <span>EDUCATION</span>
+                        <h3>B.Tech — CSE (Artificial Intelligence)</h3>
+                        <p>2nd Year · SSIPMT</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section class="section skills-section" id="skills">
+
+            <div class="section-heading">
+                <span>02 / TOOLKIT</span>
+                <h2>Things I work with.</h2>
+            </div>
+
+            <div class="skills-grid">
+
+                <article class="skill-item">
+                    <span>01</span>
+                    <h3>Web Development</h3>
+                    <p>HTML · CSS · JavaScript · PHP · SQL</p>
+                </article>
+
+                <article class="skill-item">
+                    <span>02</span>
+                    <h3>Programming</h3>
+                    <p>C · C++</p>
+                </article>
+
+                <article class="skill-item">
+                    <span>03</span>
+                    <h3>IoT & Robotics</h3>
+                    <p>Arduino · ESP32 · ESP32-CAM · Sensors</p>
+                </article>
+
+                <article class="skill-item">
+                    <span>04</span>
+                    <h3>AI & Technology</h3>
+                    <p>AI Fundamentals · LLM Concepts · AI Tools</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+
+            <div class="section-heading">
+                <span>03 / SELECTED WORK</span>
+                <h2>Ideas into projects.</h2>
+                <p>A selection of projects, experiments and things I'm building.</p>
+            </div>
+
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="hardware">Hardware</button>
+                <button class="filter-btn" data-filter="software">Software</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+            </div>
+
+            <div class="projects-grid">
+
+                <article class="project-card" data-category="hardware">
+
+                    <div class="project-image waste-image">
+                        <!-- Photo ko isi folder (my portfolio/) me img1.jpg naam se rakho -->
+                        <img src="img1.jpg" alt="SHUDDHATTAM" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="project-info">
+                        <span class="project-status">PROTOTYPE CONCEPT</span>
+                        <h3>SHUDDHATTAM</h3>
+
+                        <p>
+                            A smart waste classification robot concept
+                            designed to identify and segregate different
+                            categories of waste.
+                        </p>
+
+                        <div class="project-tags">
+                            Arduino · IoT · Robotics
+                        </div>
+
+                        <!-- Yaha apna GitHub URL daalo -->
+                        <a href="YOUR_GITHUB_PROJECT_1_URL" target="_blank" rel="noopener noreferrer" class="details-btn">
+                            View project details ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <article class="project-card" data-category="web">
+
+                    <div class="project-image civic-image">
+                        <!-- Photo ko isi folder (my portfolio/) me img2.jpg naam se rakho -->
+                        <img src="img2.jpg" alt="Nagar Drishti" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="project-info">
+                        <span class="project-status">UNDER DEVELOPMENT</span>
+                        <h3>Nagar Drishti</h3>
+
+                        <p>
+                            A civic monitoring platform concept
+                            focusing on citizen issue reporting
+                            and administrative review.
+                        </p>
+
+                        <div class="project-tags">
+                            HTML · CSS · JavaScript · UI
+                        </div>
+
+                        <!-- Yaha apna GitHub URL daalo -->
+                        <a href="YOUR_GITHUB_PROJECT_2_URL" target="_blank" rel="noopener noreferrer" class="details-btn">
+                            View project details ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <article class="project-card" data-category="hardware">
+
+                    <div class="project-image scanner-image">
+                        <!-- Photo ko isi folder (my portfolio/) me img3.jpg naam se rakho -->
+                        <img src="img3.jpg" alt="ESP32-CAM Document Scanner" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="project-info">
+                        <span class="project-status">PROTOTYPE</span>
+                        <h3>ESP32-CAM Document Scanner</h3>
+
+                        <p>
+                            A document scanning prototype designed
+                            to capture pages and combine them into
+                            a single PDF.
+                        </p>
+
+                        <div class="project-tags">
+                            ESP32-CAM · JavaScript · jsPDF
+                        </div>
+
+                        <!-- Yaha apna GitHub URL daalo -->
+                        <a href="YOUR_GITHUB_PROJECT_3_URL" target="_blank" rel="noopener noreferrer" class="details-btn">
+                            View project details ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <article class="project-card" data-category="software">
+
+                    <div class="project-image chatbot-image">
+                        <!-- Photo ko isi folder (my portfolio/) me img4.jpg naam se rakho -->
+                        <img src="img4.jpg" alt="India Engineering College Chatbot" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="project-info">
+                        <span class="project-status">LEARNING PROJECT</span>
+                        <h3>India Engineering College Chatbot</h3>
+
+                        <p>
+                            A bilingual FAQ chatbot concept
+                            providing information about engineering
+                            colleges across India.
+                        </p>
+
+                        <div class="project-tags">
+                            Python · Flask · NLP
+                        </div>
+
+                        <!-- Yaha apna GitHub URL daalo -->
+                        <a href="YOUR_GITHUB_PROJECT_4_URL" target="_blank" rel="noopener noreferrer" class="details-btn">
+                            View project details ↗
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- JOURNEY -->
+        <section class="section journey-section" id="journey">
+
+            <div class="section-heading">
+                <span>04 / MY JOURNEY</span>
+                <h2>Learning through experience.</h2>
+            </div>
+
+            <div class="journey-list">
+
+                <div class="journey-item">
+                    <span>ACHIEVEMENT</span>
+                    <div>
+                        <h3>Lenovo Leap Innovation Challenge</h3>
+                        <p>Secured 3rd Position.</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <span>HACKATHON</span>
+                    <div>
+                        <h3>Smart India Hackathon</h3>
+                        <p>Selected through internal hackathon.</p>
+                    </div>
+                </div>
+
+                <div class="journey-item">
+                    <span>INTERNSHIP · ONGOING</span>
+                    <div>
+                        <h3>CodeAlpha</h3>
+                        <p>Selected as a Frontend Development Intern.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESUME -->
+        <section class="section resume-section">
+
+            <div>
+                <span>05 / RÉSUMÉ</span>
+                <h2>More about my work.</h2>
+                <p>Explore my education, technical skills and experience.</p>
+            </div>
+
+            <!-- Apna resume PDF isi folder (my portfolio/) me resume.pdf naam se rakho -->
+            <a href="resume.pdf" class="primary-btn" download>
+                Download Resume ↓
+            </a>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+
+            <div class="section-heading">
+                <span>06 / CONTACT</span>
+                <h2>Have something in mind?</h2>
+                <p>Let's connect, exchange ideas and create something useful.</p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div>
+                    <p class="large-text">
+                        Good ideas start with conversations.
+                    </p>
+
+                    <a href="mailto:YOUR_EMAIL@example.com"
+                       class="contact-link">
+                        YOUR_EMAIL@example.com ↗
+                    </a>
+
+                    <a href="YOUR_LINKEDIN_URL"
+                       class="contact-link">
+                        LinkedIn ↗
+                    </a>
+
+                    <a href="YOUR_GITHUB_URL"
+                       class="contact-link">
+                        GitHub ↗
+                    </a>
+                </div>
+
+                <form id="contactForm">
+
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" required>
+
+                    <label for="email">Your email</label>
+                    <input type="email" id="email" required>
+
+                    <label for="message">Your message</label>
+                    <textarea id="message" rows="5" required></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Prepare message ↗
+                    </button>
+
+                    <p id="formMessage"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PROJECT DETAILS MODAL -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <button id="closeModal" aria-label="Close">×</button>
+            <span>PROJECT DETAILS</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+
+    <footer>
+        <p>© 2026 Supriya Sinha</p>
+        <a href="#home">Back to top ↑</a>
+        <p>Designed & developed by me.</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
