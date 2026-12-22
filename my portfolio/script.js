@@ -1,4 +1,4 @@
-// 1. Scroll Progress Bar
+
 const progressBar = document.getElementById("progressBar");
 window.addEventListener("scroll", () => {
     const scrollTop = window.scrollY;
@@ -9,7 +9,6 @@ window.addEventListener("scroll", () => {
     }
 });
 
-// 2. Mobile Menu Toggle
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 if (menuBtn && navLinks) {
@@ -24,7 +23,6 @@ if (menuBtn && navLinks) {
     });
 }
 
-// 3. Dark / Light Theme Toggle
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("theme");
 if (savedTheme === "dark") {
@@ -41,7 +39,6 @@ if (themeToggle) {
     });
 }
 
-// 4. Section 3: Project Filter Tabs (All / Hardware / Software / Web)
 const filterBtns = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
@@ -63,7 +60,6 @@ filterBtns.forEach((btn) => {
     });
 });
 
-// 5. Section 6: Contact Form -> Save in browser (localStorage)
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 
