@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/resume", "destination": "/supriya_sinha_resume.pdf" },
+    { "source": "/nagar-drishti", "destination": "/nagar-drishti.html" },
+    { "source": "/seemessages", "destination": "/seemessages.html" }
+  ]
+}

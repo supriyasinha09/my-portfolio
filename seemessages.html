@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Secret Messages | Supriya Sinha</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('supriya-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .inbox-wrap {
+        min-height: 100vh;
+        padding: 48px 0 80px;
+      }
+      .inbox-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 26px;
+      }
+      .inbox-head h1 {
+        margin: 8px 0 4px;
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+        line-height: 1.15;
+      }
+      .inbox-head p {
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 0.92rem;
+      }
+      .inbox-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+      .inbox-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--glass-bg);
+        font-size: 0.85rem;
+        color: var(--text-soft);
+      }
+      .inbox-grid {
+        display: grid;
+        gap: 16px;
+      }
+      .msg-card {
+        padding: 22px 24px;
+        border-radius: 20px;
+      }
+      .msg-card__top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .msg-card__subject {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      .msg-card__sender {
+        margin: 4px 0 0;
+        font-size: 0.86rem;
+        color: var(--text-soft);
+      }
+      .msg-card__sender a {
+        color: #93c5fd;
+        text-decoration: underline;
+      }
+      html:not(.dark) .msg-card__sender a {
+        color: #2563eb;
+      }
+      .msg-card__body {
+        margin: 12px 0 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface-inner);
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+      .msg-card__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .msg-card__time {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-soft);
+      }
+      .btn-danger {
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        background: rgba(244, 63, 94, 0.1);
+        color: #fb7185;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .btn-danger:hover {
+        background: rgba(244, 63, 94, 0.2);
+      }
+      .empty-state {
+        padding: 56px 24px;
+        text-align: center;
+      }
+      .empty-state h2 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+      }
+      .empty-state p {
+        margin: 0 auto 20px;
+        max-width: 420px;
+        color: var(--text-soft);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="inbox-wrap">
+      <div class="container container--narrow">
+        <div class="inbox-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot"></span>Private Inbox</span>
+            <h1>Secret <span class="text-gradient">Messages</span></h1>
+            <p>Messages submitted via the Let&apos;s Connect form appear here.</p>
+          </div>
+          <div class="inbox-actions">
+            <button type="button" class="btn btn--glass btn--sm" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn btn--outline btn--sm" id="downloadBtn">Download JSON</button>
+            <a href="index.html" class="btn btn--gradient btn--sm">&larr; Back to Portfolio</a>
+          </div>
+        </div>
+
+        <div class="inbox-meta">
+          <span id="msgCount">Loading messages...</span>
+          <span id="sourceBadge" class="badge badge--purple">Checking source</span>
+        </div>
+
+        <div id="messagesList" class="inbox-grid"></div>
+      </div>
+    </main>
+
+    <script>
+      const esc = (s) => {
+        const d = document.createElement('div');
+        d.textContent = String(s ?? '');
+        return d.innerHTML;
+      };
+
+      let currentMessages = [];
+      let activeSource = 'local';
+
+      const msgCountEl = document.getElementById('msgCount');
+      const sourceBadgeEl = document.getElementById('sourceBadge');
+      const listEl = document.getElementById('messagesList');
+
+      function mergeUnique(primary, secondary) {
+        const seen = new Set();
+        const out = [];
+        for (const m of [...primary, ...secondary]) {
+          const key = m.id || `${m.email}|${m.subject}|${m.timestamp}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            out.push(m);
+          }
+        }
+        out.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+        return out;
+      }
+
+      async function loadMessages() {
+        let localMessages = [];
+        let fileMessages = [];
+
+        try {
+          localMessages = JSON.parse(localStorage.getItem('supriya-messages') || '[]');
+          if (!Array.isArray(localMessages)) localMessages = [];
+        } catch {
+          localMessages = [];
+        }
+
+        try {
+          const fileRes = await fetch('messages.json', { cache: 'no-store' });
+          if (fileRes.ok) {
+            const data = await fileRes.json();
+            if (Array.isArray(data)) {
+              fileMessages = data;
+              activeSource = 'json';
+            }
+          }
+        } catch {}
+
+        currentMessages = mergeUnique(fileMessages, localMessages);
+
+        if (activeSource === 'json') {
+          sourceBadgeEl.textContent = 'Source: messages.json + Browser Storage';
+          sourceBadgeEl.className = 'badge badge--blue';
+        } else {
+          sourceBadgeEl.textContent = 'Source: Browser Storage';
+          sourceBadgeEl.className = 'badge badge--amber';
+        }
+
+        renderMessages();
+      }
+
+      function renderMessages() {
+        const count = currentMessages.length;
+        msgCountEl.textContent = `${count} ${count === 1 ? 'message' : 'messages'} found`;
+
+        if (!count) {
+          listEl.innerHTML = `
+            <div class="glass-card empty-state">
+              <h2>No messages yet</h2>
+              <p>When someone sends a message through your portfolio&apos;s Let&apos;s Connect form, it will show up right here.</p>
+              <a href="index.html#contact" class="btn btn--gradient btn--sm">Go to Contact Section</a>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = currentMessages
+          .map((m, idx) => {
+            const formattedDate = m.timestamp
+              ? new Date(m.timestamp).toLocaleString()
+              : 'Unknown date';
+            const id = m.id || String(idx);
+            return `
+              <article class="glass-card msg-card">
+                <div class="msg-card__top">
+                  <div>
+                    <h2 class="msg-card__subject">${esc(m.subject || '(No subject)')}</h2>
+                    <p class="msg-card__sender">
+                      From <strong>${esc(m.name || 'Anonymous')}</strong>
+                      &middot;
+                      <a href="mailto:${esc(m.email || '')}">${esc(m.email || 'No email')}</a>
+                    </p>
+                  </div>
+                  <span class="badge badge--purple">#${count - idx}</span>
+                </div>
+                <div class="msg-card__body">${esc(m.message || '')}</div>
+                <div class="msg-card__foot">
+                  <span class="msg-card__time">${esc(formattedDate)}</span>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    ${
+                      m.email
+                        ? `<a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}" class="btn btn--glass btn--sm">Reply</a>`
+                        : ''
+                    }
+                    <button type="button" class="btn-danger" data-del-id="${esc(id)}">Delete</button>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-del-id]').forEach((btn) => {
+          btn.addEventListener('click', () => deleteMessage(btn.dataset.delId));
+        });
+      }
+
+      function deleteMessage(id) {
+        if (!confirm('Delete this message?')) return;
+
+        try {
+          const existing = JSON.parse(localStorage.getItem('supriya-messages') || '[]');
+          const next = existing.filter((m) => String(m.id) !== String(id));
+          localStorage.setItem('supriya-messages', JSON.stringify(next));
+        } catch {}
+
+        currentMessages = currentMessages.filter((m) => String(m.id) !== String(id));
+        renderMessages();
+      }
+
+      document.getElementById('refreshBtn').addEventListener('click', loadMessages);
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(currentMessages, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'messages.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      loadMessages();
+    </script>
+  </body>
+</html>
